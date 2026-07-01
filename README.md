@@ -65,14 +65,24 @@ Please enable Location Services by following the instructions.
 
 ## Develop
 
+### Prerequisites
+* Python v3.9.x to v3.13.x
+* Poetry v1.0.0 or greater
+* Node.js
+
+### Setup
+
 ```sh
 git clone https://github.com/nolze/tiny-wifi-analyzer
 cd tiny-wifi-analyzer
 poetry install
-poetry run python -m tiny_wifi_analyzer
-
-# Frontend
 pnpm install
+
+# Run tests
+make test
+
+# Run from repo for manual testing
+poetry run python -m tiny_wifi_analyzer
 pnpm run watch # or pnpm run build
 
 # Packaging
