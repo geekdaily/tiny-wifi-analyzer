@@ -222,6 +222,14 @@
       let latestSeriesData = {};
       let lastZoom = {};
 
+      // Use the browser's serializer to escape text for HTML
+      const _escElem = document.createElement("div");
+      function safeHtml(text) {
+        _escElem.textContent =
+          text === null || text === undefined ? "" : String(text);
+        return _escElem.innerHTML;
+      }
+
       // Generate a consistent color for an SSID
       async function getColorForSSID(ssid, ctx) {
         // Get the color palette from ApexCharts theme
@@ -579,21 +587,23 @@
                 !rawSeriesData[bandId] ||
                 !rawSeriesData[bandId][seriesIndex]
               ) {
-                return seriesName;
+                return safeHtml(seriesName);
               }
               const yValue = w.config.series[seriesIndex].data[1][1];
               const xValue = rawSeriesData[bandId][seriesIndex].channel;
               let ssid = rawSeriesData[bandId][seriesIndex].ssid;
               if (ssid === null) ssid = "n/a";
               const bssid = rawSeriesData[bandId][seriesIndex].name;
+              const ssidHtml = safeHtml(ssid);
+              const bssidHtml = safeHtml(bssid);
               return [
                 `Channel: ${xValue} RSSI: ${yValue}dBm`,
                 "<br>",
                 ssid != "n/a"
-                  ? `<b>${ssid}</b>`
-                  : `<b style="color:#888;">${ssid}</b>`,
+                  ? `<b>${ssidHtml}</b>`
+                  : `<b style="color:#888;">${ssidHtml}</b>`,
                 "<br>",
-                `<span style="font-size:0.9em;color:#888;">${bssid}</span>`,
+                `<span style="font-size:0.9em;color:#888;">${bssidHtml}</span>`,
               ];
             },
           },
